@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nikola & Radim — 15. 8. 2026</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Josefin+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --sage: #9CAF88;
+            --sage-light: #b6c5a7;
+            --sage-dark: #7a9166;
+            --sage-muted: #d4dece;
+            --sage-pale: #eef2eb;
+            --gold: #C2A355;
+            --gold-light: #d4bb7a;
+            --gold-pale: #f5edd6;
+            --white: #FFFFFF;
+            --cream: #FDFBF7;
+            --cream-dark: #F5F0E8;
+            --text: #3a3a32;
+            --text-light: #6b6b60;
+            --text-faint: #9a9a8f;
+            --font-display: 'Cormorant Garamond', Georgia, serif;
+            --font-body: 'Josefin Sans', 'Segoe UI', sans-serif;
+        }
+
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: var(--font-body);
+            font-weight: 300;
+            color: var(--text);
+            background: var(--cream);
+            overflow-x: hidden;
+            line-height: 1.7;
+        }
+
+        /* ── NAV ── */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(253, 251, 247, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(156, 175, 136, 0.15);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .nav.hidden {
+            transform: translateY(-100%);
+        }
+
+        .nav-inner {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            gap: 0.25rem;
+            padding: 0.75rem 1rem;
+            flex-wrap: wrap;
+        }
+
+        .nav a {
+            font-family: var(--font-body);
+            font-size: 0.7rem;
+            font-weight: 400;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--text-light);
+            text-decoration: none;
+            padding: 0.4rem 0.85rem;
+            border-radius: 100px;
+            transition: all 0.3s ease;
+        }
+
+        .nav a:hover,
+        .nav a.active {
+            color: var(--sage-dark);
+            background: var(--sage-pale);
+        }
+
+        /* ── HERO ── */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 6rem 2rem 4rem;
+            position: relative;
+            background: linear-gradient(170deg, var(--cream) 0%, var(--sage-pale) 50%, var(--cream-dark) 100%);
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -20%;
+            right: -10%;
+            width: 50vw;
+            height: 50vw;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(156,175,136,0.12) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -10%;
+            left: -15%;
+            width: 40vw;
+            height: 40vw;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(194,163,85,0.08) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-ornament {
+            font-size: 1.5rem;
+            color: var(--gold);
+            margin-bottom: 2rem;
+            letter-spacing: 0.5em;
+            opacity: 0;
+            animation: fadeDown 1s 0.3s ease forwards;
+        }
+
+        .hero-names {
+            font-family: var(--font-display);
+            font-weight: 300;
+            font-size: clamp(2.8rem, 8vw, 5.5rem);
+            line-height: 1.15;
+            color: var(--text);
+            margin-bottom: 0.5rem;
+            opacity: 0;
+            animation: fadeUp 1.2s 0.5s ease forwards;
+        }
+
+        .hero-names .amp {
+            display: block;
+            font-style: italic;
+            font-size: 0.45em;
+            color: var(--gold);
+            margin: 0.2em 0;
+        }
+
+        .hero-date {
+            font-family: var(--font-body);
+            font-size: 0.85rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--text-light);
+            margin-top: 1.5rem;
+            opacity: 0;
+            animation: fadeUp 1s 0.9s ease forwards;
+        }
+
+        .hero-venue {
+            font-family: var(--font-display);
+            font-style: italic;
+            font-size: 1.3rem;
+            color: var(--sage-dark);
+            margin-top: 0.75rem;
+            opacity: 0;
+            animation: fadeUp 1s 1.1s ease forwards;
+        }
+
+        .hero-scroll {
+            margin-top: 3rem;
+            opacity: 0;
+            animation: fadeUp 1s 1.5s ease forwards;
+        }
+
+        .hero-scroll a {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            color: var(--text-faint);
+            font-size: 0.65rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+        }
+
+        .hero-scroll svg {
+            width: 20px;
+            height: 20px;
+            animation: bounce 2.5s infinite;
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            padding: 0;
+            color: var(--gold);
+            font-size: 0.8rem;
+            letter-spacing: 0.3em;
+        }
+
+        .divider::before, .divider::after {
+            content: '';
+            width: 60px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
+        }
+
+        /* ── SECTIONS ── */
+        section {
+            padding: 5rem 2rem;
+        }
+
+        .section-inner {
+            max-width: 780px;
+            margin: 0 auto;
+        }
+
+        .section-label {
+            font-family: var(--font-body);
+            font-size: 0.65rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--sage);
+            text-align: center;
+            margin-bottom: 0.75rem;
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-weight: 300;
+            font-size: clamp(2rem, 5vw, 3rem);
+            text-align: center;
+            color: var(--text);
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-light);
+            font-size: 0.95rem;
+            max-width: 500px;
+            margin: 0 auto 3rem;
+        }
+
+        /* ── INVITATION ── */
+        .invitation {
+            background: var(--white);
+        }
+
+        .invite-card {
+            background: var(--cream);
+            border: 1px solid var(--sage-muted);
+            border-radius: 1rem;
+            padding: 3rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .invite-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--sage-light), var(--gold), var(--sage-light));
+        }
+
+        .invite-card h3 {
+            font-family: var(--font-display);
+            font-weight: 300;
+            font-size: 1.6rem;
+            color: var(--text);
+            margin-bottom: 1.5rem;
+        }
+
+        .invite-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 500px) {
+            .invite-details {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+        }
+
+        .invite-item {
+            text-align: center;
+        }
+
+        .invite-item .icon {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .invite-item .label {
+            font-size: 0.65rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--sage);
+            margin-bottom: 0.3rem;
+        }
+
+        .invite-item .value {
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+            color: var(--text);
+        }
+
+        .invite-item .note {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            margin-top: 0.25rem;
+        }
+
+        .map-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            margin-top: 2rem;
+            padding: 0.7rem 1.8rem;
+            background: var(--sage);
+            color: var(--white);
+            text-decoration: none;
+            border-radius: 100px;
+            font-size: 0.75rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            font-weight: 400;
+            transition: all 0.3s ease;
+        }
+
+        .map-link:hover {
+            background: var(--sage-dark);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 15px rgba(156,175,136,0.3);
+        }
+
+        /* ── TIMELINE ── */
+        .timeline-section {
+            background: linear-gradient(180deg, var(--cream) 0%, var(--sage-pale) 100%);
+        }
+
+        .timeline {
+            position: relative;
+            padding: 1rem 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 1px;
+            background: linear-gradient(180deg, transparent, var(--sage-light), var(--sage-light), transparent);
+            transform: translateX(-50%);
+        }
+
+        @media (max-width: 600px) {
+            .timeline::before {
+                left: 1.5rem;
+            }
+        }
+
+        .timeline-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 2.5rem;
+            position: relative;
+        }
+
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .timeline-time {
+            width: 50%;
+            text-align: right;
+            padding-right: 2.5rem;
+            font-family: var(--font-display);
+            font-size: 1.4rem;
+            color: var(--gold);
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            top: 0.35rem;
+            width: 11px;
+            height: 11px;
+            background: var(--white);
+            border: 2px solid var(--sage);
+            border-radius: 50%;
+            transform: translateX(-50%);
+            z-index: 1;
+        }
+
+        .timeline-content {
+            width: 50%;
+            padding-left: 2.5rem;
+        }
+
+        .timeline-content h4 {
+            font-family: var(--font-display);
+            font-weight: 500;
+            font-size: 1.15rem;
+            color: var(--text);
+            margin-bottom: 0.2rem;
+        }
+
+        .timeline-content p {
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        @media (max-width: 600px) {
+            .timeline-item {
+                flex-direction: column;
+                padding-left: 3.5rem;
+            }
+            .timeline-time {
+                width: auto;
+                text-align: left;
+                padding-right: 0;
+                font-size: 1.1rem;
+            }
+            .timeline-content {
+                width: auto;
+                padding-left: 0;
+            }
+            .timeline-dot {
+                left: 1.5rem;
+                top: 0.25rem;
+            }
+        }
+
+        /* ── INFO SECTION ── */
+        .info-section {
+            background: var(--white);
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (max-width: 600px) {
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .info-card {
+            background: var(--cream);
+            border-radius: 0.75rem;
+            padding: 2rem;
+            border: 1px solid rgba(156,175,136,0.15);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .info-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.06);
+        }
+
+        .info-card .card-icon {
+            font-size: 1.8rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .info-card h4 {
+            font-family: var(--font-display);
+            font-weight: 500;
+            font-size: 1.2rem;
+            color: var(--text);
+            margin-bottom: 0.5rem;
+        }
+
+        .info-card p {
+            font-size: 0.88rem;
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* ── GALLERY SECTION ── */
+        .gallery-section {
+            background: linear-gradient(180deg, var(--cream) 0%, var(--sage-pale) 50%, var(--cream) 100%);
+        }
+
+        .gallery-upload-area {
+            background: var(--white);
+            border: 2px dashed var(--sage-muted);
+            border-radius: 1rem;
+            padding: 3rem 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .gallery-upload-area:hover {
+            border-color: var(--sage);
+            background: var(--sage-pale);
+        }
+
+        .gallery-upload-area .upload-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .gallery-upload-area h4 {
+            font-family: var(--font-display);
+            font-size: 1.3rem;
+            color: var(--text);
+            margin-bottom: 0.5rem;
+        }
+
+        .gallery-upload-area p {
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        .gallery-note {
+            text-align: center;
+            margin-top: 1.5rem;
+            font-size: 0.8rem;
+            color: var(--text-faint);
+            font-style: italic;
+        }
+
+        /* ── RSVP ── */
+        .rsvp-section {
+            background: var(--white);
+        }
+
+        .rsvp-form {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.7rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--sage-dark);
+            margin-bottom: 0.5rem;
+            font-weight: 400;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.85rem 1rem;
+            border: 1px solid var(--sage-muted);
+            border-radius: 0.5rem;
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            font-weight: 300;
+            color: var(--text);
+            background: var(--cream);
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: var(--sage);
+            box-shadow: 0 0 0 3px rgba(156,175,136,0.15);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        @media (max-width: 500px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .btn-submit {
+            display: block;
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, var(--sage) 0%, var(--sage-dark) 100%);
+            color: var(--white);
+            border: none;
+            border-radius: 0.5rem;
+            font-family: var(--font-body);
+            font-size: 0.8rem;
+            font-weight: 400;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 0.5rem;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(156,175,136,0.35);
+        }
+
+        .rsvp-note {
+            text-align: center;
+            margin-top: 1.5rem;
+            font-size: 0.78rem;
+            color: var(--text-faint);
+        }
+
+        /* ── FOOTER ── */
+        .footer {
+            text-align: center;
+            padding: 3rem 2rem;
+            background: var(--sage-pale);
+        }
+
+        .footer-names {
+            font-family: var(--font-display);
+            font-size: 1.8rem;
+            font-weight: 300;
+            color: var(--text);
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-names .amp {
+            color: var(--gold);
+            font-style: italic;
+        }
+
+        .footer-date {
+            font-size: 0.75rem;
+            letter-spacing: 0.2em;
+            color: var(--text-light);
+            text-transform: uppercase;
+        }
+
+        .footer-heart {
+            margin-top: 1.5rem;
+            font-size: 1rem;
+            color: var(--gold);
+        }
+
+        /* ── ANIMATIONS ── */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(25px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeDown {
+            from { opacity: 0; transform: translateY(-15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(6px); }
+            60% { transform: translateY(3px); }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ── COUNTDOWN ── */
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2.5rem;
+            opacity: 0;
+            animation: fadeUp 1s 1.3s ease forwards;
+        }
+
+        .countdown-item {
+            text-align: center;
+        }
+
+        .countdown-num {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            font-weight: 300;
+            color: var(--text);
+            line-height: 1;
+        }
+
+        .countdown-label {
+            font-size: 0.6rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--text-faint);
+            margin-top: 0.3rem;
+        }
+
+        /* ── LEAFY DECORATION ── */
+        .leaf-decor {
+            text-align: center;
+            margin: 1rem 0;
+            color: var(--sage-light);
+            font-size: 1.2rem;
+        }
+
+        /* ── TOAST ── */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--sage-dark);
+            color: var(--white);
+            padding: 1rem 2rem;
+            border-radius: 0.5rem;
+            font-size: 0.85rem;
+            z-index: 2000;
+            transition: transform 0.4s ease;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ── NAV ── -->
+    <nav class="nav" id="nav">
+        <div class="nav-inner">
+            <a href="#home">Domů</a>
+            <a href="#invitation">Pozvánka</a>
+            <a href="#schedule">Program</a>
+            <a href="#info">Informace</a>
+            <a href="#gallery">Fotky</a>
+            <a href="#rsvp">RSVP</a>
+        </div>
+    </nav>
+
+    <!-- ── HERO ── -->
+    <section class="hero" id="home">
+        <div class="hero-ornament">✦ ✦ ✦</div>
+        <h1 class="hero-names">
+            Nikola
+            <span class="amp">&</span>
+            Radim
+        </h1>
+        <p class="hero-date">15. srpna 2026</p>
+        <p class="hero-venue">Panský mlýn u Opavy</p>
+
+        <div class="countdown" id="countdown">
+            <div class="countdown-item">
+                <div class="countdown-num" id="cd-days">—</div>
+                <div class="countdown-label">Dní</div>
+            </div>
+            <div class="countdown-item">
+                <div class="countdown-num" id="cd-hours">—</div>
+                <div class="countdown-label">Hodin</div>
+            </div>
+            <div class="countdown-item">
+                <div class="countdown-num" id="cd-mins">—</div>
+                <div class="countdown-label">Minut</div>
+            </div>
+            <div class="countdown-item">
+                <div class="countdown-num" id="cd-secs">—</div>
+                <div class="countdown-label">Sekund</div>
+            </div>
+        </div>
+
+        <div class="hero-scroll">
+            <a href="#invitation">
+                <span>Zjistit více</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M12 5v14M5 12l7 7 7-7"/>
+                </svg>
+            </a>
+        </div>
+    </section>
+
+    <!-- ── POZVÁNKA ── -->
+    <section class="invitation" id="invitation">
+        <div class="section-inner reveal">
+            <p class="section-label">Srdečně Vás zveme</p>
+            <h2 class="section-title">Pozvánka</h2>
+            <p class="section-subtitle">Budeme rádi, když tento výjimečný den prožijete s námi</p>
+
+            <div class="invite-card">
+                <h3>Zveme Vás na oslavu našeho sňatku</h3>
+                <div class="divider">❦</div>
+                <div class="invite-details">
+                    <div class="invite-item">
+                        <div class="icon">📅</div>
+                        <div class="label">Datum</div>
+                        <div class="value">15. srpna 2026</div>
+                        <div class="note">Sobota</div>
+                    </div>
+                    <div class="invite-item">
+                        <div class="icon">🕐</div>
+                        <div class="label">Začátek obřadu</div>
+                        <div class="value">12:30</div>
+                        <div class="note">Prosíme, doražte o něco dříve</div>
+                    </div>
+                    <div class="invite-item">
+                        <div class="icon">📍</div>
+                        <div class="label">Místo</div>
+                        <div class="value">Panský mlýn</div>
+                        <div class="note">U Panského mlýna 267, Opava 6</div>
+                    </div>
+                    <div class="invite-item">
+                        <div class="icon">👗</div>
+                        <div class="label">Dress code</div>
+                        <div class="value">Pudrové tóny</div>
+                        <div class="note">Šalvějová, pudrová, zlatá</div>
+                    </div>
+                </div>
+                <a href="https://maps.google.com/?q=Panský+mlýn+Opava+U+Panského+mlýna+267" target="_blank" class="map-link">
+                    📍 Zobrazit na mapě
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── HARMONOGRAM ── -->
+    <section class="timeline-section" id="schedule">
+        <div class="section-inner">
+            <p class="section-label reveal">Jak bude den probíhat</p>
+            <h2 class="section-title reveal">Program dne</h2>
+            <p class="section-subtitle reveal">Harmonogram bude upřesněn — zatím víme jistě toto</p>
+
+            <div class="timeline">
+                <div class="timeline-item reveal">
+                    <div class="timeline-time">12:00</div>
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h4>Příchod hostů</h4>
+                        <p>Uvítání a usazení</p>
+                    </div>
+                </div>
+                <div class="timeline-item reveal">
+                    <div class="timeline-time">12:30</div>
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h4>Svatební obřad</h4>
+                        <p>Slavnostní ano</p>
+                    </div>
+                </div>
+                <div class="timeline-item reveal">
+                    <div class="timeline-time">13:00</div>
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h4>Společný přípitek</h4>
+                        <p>Na zdraví novomanželů</p>
+                    </div>
+                </div>
+                <div class="timeline-item reveal">
+                    <div class="timeline-time">13:30</div>
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h4>Svatební hostina</h4>
+                        <p><!-- DOPLŇ: popis menu nebo styl hostiny --></p>
+                    </div>
+                </div>
+                <div class="timeline-item reveal">
+                    <div class="timeline-time">15:00</div>
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h4>Krájení dortu</h4>
+                        <p>Sladký moment</p>
+                    </div>
+                </div>
+                <div class="timeline-item reveal">
+                    <div class="timeline-time">16:00</div>
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h4>Zábava & tanec</h4>
+                        <p>Oslavujeme až do noci</p>
+                    </div>
+                </div>
+                <!-- 
+                    RADIME: Uprav časy a přidej/odeber body podle skutečného programu.
+                    Stačí zkopírovat blok <div class="timeline-item"> a změnit texty.
+                -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ── PRAKTICKÉ INFO ── -->
+    <section class="info-section" id="info">
+        <div class="section-inner">
+            <p class="section-label reveal">Vše, co potřebujete vědět</p>
+            <h2 class="section-title reveal">Praktické informace</h2>
+            <p class="section-subtitle reveal">Odpovědi na nejčastější otázky</p>
+
+            <div class="info-grid">
+                <div class="info-card reveal">
+                    <div class="card-icon">👗</div>
+                    <h4>Dress code</h4>
+                    <p>Oblečte se v pudrových, šalvějových a tlumených tónech. Zlaté doplňky vítány. Prosíme, vyhněte se bílé — ta patří nevěstě.</p>
+                </div>
+                <div class="info-card reveal">
+                    <div class="card-icon">🏨</div>
+                    <h4>Ubytování</h4>
+                    <p>Ubytování je možné přímo v areálu Panského mlýna. Pokoj si každý host hradí sám. Doporučujeme rezervovat včas.</p>
+                </div>
+                <div class="info-card reveal">
+                    <div class="card-icon">🎁</div>
+                    <h4>Dary</h4>
+                    <p>Největším darem je pro nás Vaše přítomnost. Pokud nás chcete obdarovat, budeme rádi za příspěvek do novomanželské kasičky.</p>
+                </div>
+                <div class="info-card reveal">
+                    <div class="card-icon">🚗</div>
+                    <h4>Parkování</h4>
+                    <p>Parkování je k dispozici přímo u Panského mlýna. <!-- DOPLŇ: kapacita, detaily --></p>
+                </div>
+                <!--
+                <div class="info-card reveal">
+                    <div class="card-icon">👶</div>
+                    <h4>Děti</h4>
+                    <p>DOPLŇ: Jsou děti vítány? Bude dětský koutek?</p>
+                </div>
+                <div class="info-card reveal">
+                    <div class="card-icon">📸</div>
+                    <h4>Fotograf</h4>
+                    <p>DOPLŇ: Bude profesionální fotograf?</p>
+                </div>
+                -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ── GALERIE / FOTKY ── -->
+    <section class="gallery-section" id="gallery">
+        <div class="section-inner">
+            <p class="section-label reveal">Sdílejte své momentky</p>
+            <h2 class="section-title reveal">Vaše fotky</h2>
+            <p class="section-subtitle reveal">Nahrajte fotky ze svatby — budeme moc rádi za každou vzpomínku</p>
+
+            <div class="gallery-upload-area reveal" id="uploadArea">
+                <div class="upload-icon">📷</div>
+                <h4>Nahrát fotky</h4>
+                <p>Klikněte a nahrajte své svatební fotky</p>
+            </div>
+            <p class="gallery-note reveal">
+                <!-- 
+                    RADIME: Až půjde web online, toto tlačítko napojíme na Google Drive 
+                    nebo Google Forms s uploadem. Zatím je to vizuální placeholder.
+                -->
+                Tato funkce bude aktivní po spuštění webu online.
+            </p>
+        </div>
+    </section>
+
+    <!-- ── RSVP ── -->
+    <section class="rsvp-section" id="rsvp">
+        <div class="section-inner">
+            <p class="section-label reveal">Dejte nám vědět</p>
+            <h2 class="section-title reveal">Potvrzení účasti</h2>
+            <p class="section-subtitle reveal">Prosíme, potvrďte svou účast do <!-- DOPLŇ: deadline datum --></p>
+
+            <div class="rsvp-form reveal">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="rsvp-name">Jméno a příjmení</label>
+                        <input type="text" id="rsvp-name" placeholder="Jan Novák">
+                    </div>
+                    <div class="form-group">
+                        <label for="rsvp-count">Počet osob</label>
+                        <select id="rsvp-count">
+                            <option value="1">1 osoba</option>
+                            <option value="2" selected>2 osoby</option>
+                            <option value="3">3 osoby</option>
+                            <option value="4">4 osoby</option>
+                            <option value="5">5 osob</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="rsvp-attend">Zúčastníte se?</label>
+                    <select id="rsvp-attend">
+                        <option value="yes">Ano, s radostí přijdeme</option>
+                        <option value="no">Bohužel se nemůžeme zúčastnit</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="rsvp-food">Stravovací omezení</label>
+                    <input type="text" id="rsvp-food" placeholder="Vegetarián, alergie, bez lepku…">
+                </div>
+                <div class="form-group">
+                    <label for="rsvp-note">Vzkaz novomanželům</label>
+                    <textarea id="rsvp-note" placeholder="Chcete nám něco vzkázat?"></textarea>
+                </div>
+                <button class="btn-submit" id="rsvpSubmit">Potvrdit účast</button>
+            </div>
+            <p class="rsvp-note reveal">
+                <!-- 
+                    RADIME: Až půjde web online, formulář napojíme na Google Sheets.
+                    Zatím je to vizuální placeholder — data se nikam neodesílají.
+                -->
+                Formulář bude plně funkční po spuštění webu.
+            </p>
+        </div>
+    </section>
+
+    <!-- ── FOOTER ── -->
+    <footer class="footer">
+        <div class="leaf-decor">🌿</div>
+        <div class="footer-names">Nikola <span class="amp">&</span> Radim</div>
+        <div class="footer-date">15. srpna 2026 · Panský mlýn u Opavy</div>
+        <div class="footer-heart">♡</div>
+    </footer>
+
+    <!-- ── TOAST ── -->
+    <div class="toast" id="toast">Děkujeme za potvrzení! 🎉</div>
+
+    <script>
+        // ── COUNTDOWN ──
+        function updateCountdown() {
+            const wedding = new Date('2026-08-15T12:30:00');
+            const now = new Date();
+            const diff = wedding - now;
+
+            if (diff <= 0) {
+                document.getElementById('countdown').innerHTML = '<p style="font-family:var(--font-display);font-size:1.4rem;color:var(--gold);">Dnes je ten den! ♡</p>';
+                return;
+            }
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const secs = Math.floor((diff % (1000 * 60)) / 1000);
+
+            document.getElementById('cd-days').textContent = days;
+            document.getElementById('cd-hours').textContent = hours;
+            document.getElementById('cd-mins').textContent = mins;
+            document.getElementById('cd-secs').textContent = secs;
+        }
+
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        // ── SCROLL REVEAL ──
+        const reveals = document.querySelectorAll('.reveal');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, i) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.target.classList.add('visible');
+                    }, i * 80);
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        reveals.forEach(el => observer.observe(el));
+
+        // ── NAV SCROLL ──
+        let lastScroll = 0;
+        const nav = document.getElementById('nav');
+
+        window.addEventListener('scroll', () => {
+            const curr = window.scrollY;
+            if (curr > lastScroll && curr > 100) {
+                nav.classList.add('hidden');
+            } else {
+                nav.classList.remove('hidden');
+            }
+            lastScroll = curr;
+
+            // Active link
+            const sections = document.querySelectorAll('section');
+            let current = '';
+            sections.forEach(s => {
+                if (window.scrollY >= s.offsetTop - 200) {
+                    current = s.getAttribute('id');
+                }
+            });
+            document.querySelectorAll('.nav a').forEach(a => {
+                a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+            });
+        });
+
+        // ── RSVP (offline placeholder) ──
+        document.getElementById('rsvpSubmit').addEventListener('click', () => {
+            const name = document.getElementById('rsvp-name').value.trim();
+            if (!name) {
+                alert('Prosím vyplňte své jméno.');
+                return;
+            }
+
+            // Offline: uloží do localStorage pro demo
+            const entry = {
+                name: name,
+                count: document.getElementById('rsvp-count').value,
+                attend: document.getElementById('rsvp-attend').value,
+                food: document.getElementById('rsvp-food').value,
+                note: document.getElementById('rsvp-note').value,
+                time: new Date().toISOString()
+            };
+
+            const rsvps = JSON.parse(localStorage.getItem('wedding-rsvps') || '[]');
+            rsvps.push(entry);
+            localStorage.setItem('wedding-rsvps', JSON.stringify(rsvps));
+
+            // Toast
+            const toast = document.getElementById('toast');
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+
+            // Reset
+            document.getElementById('rsvp-name').value = '';
+            document.getElementById('rsvp-food').value = '';
+            document.getElementById('rsvp-note').value = '';
+        });
+    </script>
+</body>
+</html>
